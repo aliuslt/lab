@@ -42,3 +42,22 @@ th[aria-sort=descending] button.sort::after{content:' ↓'}
  .dict thead button.sort{padding:5px 8px;min-height:44px}
  .dict tbody tr{border-radius:var(--radius)}
 }
+nav.tabs{display:flex;flex-wrap:nowrap;gap:4px;font:600 14px/1.25 system-ui,sans-serif;letter-spacing:0}
+nav.tabs a{min-height:44px;white-space:normal}
+nav.primary{margin:0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+nav.primary a{border-color:transparent;background:transparent}
+nav.tabs.primary a[aria-current=page]{color:var(--panel);background:var(--ink)}
+nav.primary a:last-child{margin-left:auto;color:var(--muted);gap:4px}
+nav.secondary{margin:2px 0 4px;gap:12px}
+nav.secondary a{border:0;border-radius:0;border-bottom:2px solid transparent;color:var(--muted);background:transparent;padding:6px 8px}
+nav.secondary a[aria-current=page],nav.secondary a[aria-current=location]{border-color:var(--ink);background:transparent;color:var(--ink)}
+nav.tabs a:hover{color:var(--ink);background:var(--line)}
+nav.tabs a:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+#path,.crumbs{display:flex;align-items:center;gap:7px;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line);font:500 13px/1.4 system-ui,sans-serif;color:var(--muted)}
+#path a,.crumbs a{padding:4px 0;color:var(--ink);text-decoration:none}
+header:has(.primary){padding:0;margin:0;border:0}
+@media(max-width:600px){
+ nav.primary a,nav.secondary a{font-size:13px;flex:1 1 auto;min-width:0;padding:5px 3px}
+ nav.secondary{gap:5px}
+ nav.primary a:last-child{margin:0}
+}
