@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Lietuviškas diktavimas · ALIUS Lab</title>
+<style>
+:root {color-scheme:light dark; --bg:#f5f5f2; --panel:white; --ink:#191919; --muted:#686b69; --line:#deded9}
+:root[data-mode=dark] {--bg:#171918; --panel:#202321; --ink:#f1f2ef; --muted:#a8ada9; --line:#373b38}
+@media (prefers-color-scheme:dark){:root:not([data-mode=light]) {--bg:#171918; --panel:#202321; --ink:#f1f2ef; --muted:#a8ada9; --line:#373b38}}
+body {margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main {max-width:980px; margin:auto; padding:clamp(22px,6vw,80px)}
+header {font-size:13px; font-weight:700; letter-spacing:.12em; padding-bottom:20px; border-bottom:1px solid var(--line)}
+h1 {font-size:clamp(2rem,7vw,5rem); letter-spacing:-.055em; line-height:1.1; margin:1.1em 0 .65em}
+.crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:650;letter-spacing:.02em;line-height:1.4}
+.crumbs a{color:var(--ink);padding:8px 0;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs span{color:var(--muted)}
+.crumbs [aria-current]{overflow-wrap:anywhere}
+.appearance{display:flex;justify-content:center;margin:32px auto 0;padding:12px 0 max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.appearance select{width:auto;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--bg);font:inherit;cursor:pointer}
+:root[data-mode=light]{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark}
+main{max-width:1320px;padding:clamp(14px,4vw,52px)}
+h1{font-size:clamp(2rem,5vw,4rem);margin-bottom:.3em}
+p{max-width:82ch;margin:.65em 0}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+a{color:inherit;text-underline-offset:3px}
+table{margin-top:18px;width:100%;table-layout:fixed;border-spacing:0;font-size:15px}
+th,td{padding:16px 12px;vertical-align:top;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+thead th{background:var(--ink);color:var(--panel);font-size:14px}
+thead th:first-child{width:11%}thead th:nth-child(3){width:23%}
+tbody tr{background:var(--panel)}
+small{display:block;font-size:.9rem;color:var(--muted);margin-top:6px}
+tbody td:nth-child(4){font-weight:650}
+small{font-weight:400}
+@media(max-width:980px){
+ table,tbody{display:block}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border:1px solid var(--line);border-radius:15px;margin-bottom:16px}
+ tbody th,tbody td{padding:12px}
+ tbody th{font-size:1rem}
+ td:nth-child(n+3){grid-column:1/-1}
+ td:last-child{border:0}
+ td::before{display:block;content:attr(data-label);font-size:.82rem;font-weight:650;margin-bottom:4px;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<main>
+<header><nav class="crumbs" aria-label="Puslapio kelias"><a href="https://alius.lt/">ALIUS</a><span aria-hidden="true">→</span><a href="../">LAB</a><span aria-hidden="true">→</span><span aria-current="page">Lietuviškas diktavimas</span></nav></header>
+<h1>Lietuviškas diktavimas</h1>
+<p>10 nemokamų įrankių · 13 konfigūracijų · tikrinta 2026-12-14</p>
+<p>„Mac“ rinkčiausi „Handy“ su „Canary 1B v2“. „iPhone“ tiesiai kitose programose galima diktuoti su „Spokenly“, „KeyVox“ arba „iikb“ klaviatūra.</p>
+<details><summary>Kaip vertintas lietuviškas diktavimas?</summary>
+<p><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">„Handy“ FLEURS testas</a> matuoja perskaityto lietuviško teksto žodžių klaidų dalį (WER). Kuo mažiau klaidų, tuo geriau. Spontaniškas diktavimas, skyryba ir konkretaus telefono mikrofonas čia nevertinami.</p>
+<p>5 balai iki 15 % imtinai, 4 – virš 15 iki 20 %, 3 – virš 20 iki 30 %, 2 – virš 30 iki 50 %, 1 – virš 50 %.</p>
+<p>Balas taikomas tik nurodytam Q8_0 modelio variantui. „Nevertinta“ reiškia, kad skiriasi modelio formatas arba tiksli versija nepatvirtinta. Kitų programų LT pagrindas – tos pačios modelių šeimos lietuviško testo rezultatai.</p>
+<p>Visi lentelės režimai atpažįsta kalbą vietoje ir leidžia įvesti tekstą. Atskirai pasirenkama <a href="https://openai.com/api/pricing/" target="_blank" rel="noopener noreferrer">„OpenAI“ API</a> apmokestinama pagal naudojimą. Jos kokybė nevertinta. Programų pavadinimai veda į oficialius aprašus.</p>
+</details>
+<table aria-label="Lietuviško diktavimo palyginimas">
+<thead><tr><th scope="col">Programa</th><th scope="col">Lietuviškas diktavimas iPhone</th><th scope="col">Platforma ir vietinis modelis</th><th scope="col">LT balas · WER</th><th scope="col">Kaina ir apdorojimas</th><th scope="col">OpenAI API / savas raktas</th></tr></thead>
+<tbody><tr><th scope="row" data-label="Programa"><a href="https://github.com/cjpais/Handy" target="_blank" rel="noopener noreferrer">Handy</a></th><td data-label="Lietuviškas diktavimas iPhone">Ne · „Mac“ programa</td><td data-label="Platforma ir vietinis modelis">Mac · Canary 1B v2 Q8_0<small>Pasirink „Lithuanian“, nes „Auto“ šiame modelyje numato anglų kalbą. Spartusis klavišas įterpia tekstą ties žymekliu.</small></td><td data-label="LT balas · WER"><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">5/5 · 13,45 %</a></td><td data-label="Kaina ir apdorojimas">Nemokama · atviras kodas<small>Įrenginyje · <a href="https://handy.computer/docs/models" target="_blank" rel="noopener noreferrer">Modeliai</a> · <a href="https://github.com/cjpais/Handy/blob/main/src-tauri/src/catalog/catalog.json" target="_blank" rel="noopener noreferrer">Q8_0</a></small></td><td data-label="OpenAI API / savas raktas">Ne · vietinis atpažinimas</td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://github.com/cjpais/Handy" target="_blank" rel="noopener noreferrer">Handy</a></th><td data-label="Lietuviškas diktavimas iPhone">Ne · „Mac“ programa</td><td data-label="Platforma ir vietinis modelis">Mac · Parakeet Ultra Q8_0<small>Kalba aptinkama automatiškai. Spartusis klavišas įterpia tekstą ties žymekliu.</small></td><td data-label="LT balas · WER"><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">4/5 · 17,06 %</a></td><td data-label="Kaina ir apdorojimas">Nemokama · atviras kodas<small>Įrenginyje · <a href="https://handy.computer/docs/models" target="_blank" rel="noopener noreferrer">Modeliai</a> · <a href="https://github.com/cjpais/Handy/blob/main/src-tauri/src/catalog/catalog.json" target="_blank" rel="noopener noreferrer">Q8_0</a></small></td><td data-label="OpenAI API / savas raktas">Ne · vietinis atpažinimas</td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://github.com/cjpais/Handy" target="_blank" rel="noopener noreferrer">Handy</a></th><td data-label="Lietuviškas diktavimas iPhone">Ne · „Mac“ programa</td><td data-label="Platforma ir vietinis modelis">Mac · Parakeet TDT 0.6B v3 Q8_0<small>Rinkis daugiakalbę v3 versiją. Spartusis klavišas įterpia tekstą ties žymekliu.</small></td><td data-label="LT balas · WER"><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">3/5 · 22,20 %</a></td><td data-label="Kaina ir apdorojimas">Nemokama · atviras kodas<small>Įrenginyje · <a href="https://handy.computer/docs/models" target="_blank" rel="noopener noreferrer">Modeliai</a> · <a href="https://github.com/cjpais/Handy/blob/main/src-tauri/src/catalog/catalog.json" target="_blank" rel="noopener noreferrer">Q8_0</a></small></td><td data-label="OpenAI API / savas raktas">Ne · vietinis atpažinimas</td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://github.com/cjpais/Handy" target="_blank" rel="noopener noreferrer">Handy</a></th><td data-label="Lietuviškas diktavimas iPhone">Ne · „Mac“ programa</td><td data-label="Platforma ir vietinis modelis">Mac · Whisper Large v3 Turbo Q8_0<small>Daugiakalbis „Whisper“ modelis. Spartusis klavišas įterpia tekstą ties žymekliu.</small></td><td data-label="LT balas · WER"><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">3/5 · 25,11 %</a></td><td data-label="Kaina ir apdorojimas">Nemokama · atviras kodas<small>Įrenginyje · <a href="https://handy.computer/docs/models" target="_blank" rel="noopener noreferrer">Modeliai</a> · <a href="https://github.com/cjpais/Handy/blob/main/src-tauri/src/catalog/catalog.json" target="_blank" rel="noopener noreferrer">Q8_0</a></small></td><td data-label="OpenAI API / savas raktas">Ne · vietinis atpažinimas</td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://spokenly.app/docs" target="_blank" rel="noopener noreferrer">Spokenly</a></th><td data-label="Lietuviškas diktavimas iPhone">Taip · per klaviatūrą kitose programose, be „Mac“. iOS 16.4+.</td><td data-label="Platforma ir vietinis modelis">Mac ir iPhone · Parakeet Ultra<small>Telefone pasirink „Local Models“ ir „Spokenly“ klaviatūrą. „Mac“ diktuok į aktyvų lauką.</small></td><td data-label="LT balas · WER">Nevertinta<small><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">LT modelio testas</a></small></td><td data-label="Kaina ir apdorojimas">Vietiniai modeliai be paskyros<small>Įrenginyje · <a href="https://spokenly.app/iphone" target="_blank" rel="noopener noreferrer">iPhone</a> · <a href="https://spokenly.app/blog/parakeet-models" target="_blank" rel="noopener noreferrer">LT kalba</a></small></td><td data-label="OpenAI API / savas raktas">Taip · Mac ir iPhone. <a href="https://spokenly.app/docs/models" target="_blank" rel="noopener noreferrer">Your API Keys → OpenAI</a></td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://github.com/macmixing/keyvox" target="_blank" rel="noopener noreferrer">KeyVox</a></th><td data-label="Lietuviškas diktavimas iPhone">Taip · per klaviatūrą kitose programose, be „Mac“. iOS 18.6+.</td><td data-label="Platforma ir vietinis modelis">Mac ir iPhone · Parakeet TDT 0.6B v3<small>„Mac“ sistemoje („Sonoma“ ar naujesnėje) palaikyk klavišą ir atleisk. Telefone naudok „KeyVox Keyboard“.</small></td><td data-label="LT balas · WER">Nevertinta<small><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">LT modelio testas</a></small></td><td data-label="Kaina ir apdorojimas">Nemokama · MIT<small>Įrenginyje · <a href="https://github.com/macmixing/keyvox/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Modelis</a> · <a href="https://github.com/macmixing/keyvox/blob/main/iOS/Docs/ENGINEERING.md" target="_blank" rel="noopener noreferrer">iOS</a></small></td><td data-label="OpenAI API / savas raktas">Nepatvirtinta</td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://github.com/AVGVSTVS96/iikb" target="_blank" rel="noopener noreferrer">iikb</a></th><td data-label="Lietuviškas diktavimas iPhone">Taip · per klaviatūrą kitose programose, be „Mac“. Pirmąkart įrašymą pradeda pagrindinė programa.</td><td data-label="Platforma ir vietinis modelis">iPhone · iOS 26+ · Parakeet Ultra<small>Settings → Voice. Pasirink „Parakeet Ultra“ ir klaviatūroje paliesk mikrofoną.</small></td><td data-label="LT balas · WER">Nevertinta<small><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">LT modelio testas</a></small></td><td data-label="Kaina ir apdorojimas">MIT · „TestFlight“ beta arba savarankiškas diegimas<small>Įrenginyje · <a href="https://spokenly.app/blog/parakeet-models" target="_blank" rel="noopener noreferrer">LT kalba</a></small></td><td data-label="OpenAI API / savas raktas">Nepatvirtinta</td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://github.com/TypeWhisper/typewhisper-mac" target="_blank" rel="noopener noreferrer">TypeWhisper</a></th><td data-label="Lietuviškas diktavimas iPhone">Nepatvirtinta · iOS turi klaviatūrą, bet tiksli „Fast Local“ modelio versija neaiški.</td><td data-label="Platforma ir vietinis modelis">Mac · Apple Silicon · Parakeet Ultra<small>Įkelk vietinį „Parakeet“ modelį. Diktavimą aktyviame lauke paleisk sparčiuoju klavišu.</small></td><td data-label="LT balas · WER">Nevertinta<small><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">LT modelio testas</a></small></td><td data-label="Kaina ir apdorojimas">GPLv3 · vietinis diktavimas 0 €<small>Įrenginyje · <a href="https://www.typewhisper.com/en/pricing/" target="_blank" rel="noopener noreferrer">Kaina</a> · <a href="https://www.typewhisper.com/en/addons/parakeet/" target="_blank" rel="noopener noreferrer">Modelis</a> · <a href="https://www.typewhisper.com/en/docs/ios/installation/" target="_blank" rel="noopener noreferrer">iOS</a></small></td><td data-label="OpenAI API / savas raktas">Taip · <a href="https://www.typewhisper.com/en/addons/openai/macos/" target="_blank" rel="noopener noreferrer">Mac</a> ir <a href="https://www.typewhisper.com/en/docs/ios/profiles-and-processing/" target="_blank" rel="noopener noreferrer">iPhone</a></td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://github.com/soyAkil/plume" target="_blank" rel="noopener noreferrer">Plume</a></th><td data-label="Lietuviškas diktavimas iPhone">Ne · „Mac“ programa</td><td data-label="Platforma ir vietinis modelis">Mac · Apple Silicon · macOS 15+ · Parakeet Ultra<small>Paspausk ⌃⇧, kalbėk ir pakartok derinį. Tekstas įterpiamas į aktyvų lauką.</small></td><td data-label="LT balas · WER">Nevertinta<small><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">LT modelio testas</a></small></td><td data-label="Kaina ir apdorojimas">Nemokama<small>Įrenginyje · <a href="https://spokenly.app/blog/parakeet-models" target="_blank" rel="noopener noreferrer">LT kalba</a></small></td><td data-label="OpenAI API / savas raktas">Ne · vietinis režimas</td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://github.com/cmagnussen/blitztext-app" target="_blank" rel="noopener noreferrer">Blitztext</a></th><td data-label="Lietuviškas diktavimas iPhone">Ne · „Mac“ programa</td><td data-label="Platforma ir vietinis modelis">Mac · Parakeet Ultra<small>Laikyk fn + Shift. Atleidus tekstas įterpiamas ties žymekliu.</small></td><td data-label="LT balas · WER">Nevertinta<small><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">LT modelio testas</a></small></td><td data-label="Kaina ir apdorojimas">Nemokama · MIT<small>Įrenginyje · <a href="https://spokenly.app/blog/parakeet-models" target="_blank" rel="noopener noreferrer">LT kalba</a></small></td><td data-label="OpenAI API / savas raktas">Nepatvirtinta diktavimui. <a href="https://github.com/cmagnussen/blitztext-app" target="_blank" rel="noopener noreferrer">OpenAI teksto redagavimui</a></td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://github.com/mugoosse/speak" target="_blank" rel="noopener noreferrer">Speak</a></th><td data-label="Lietuviškas diktavimas iPhone">Ne · „Mac“ programa</td><td data-label="Platforma ir vietinis modelis">Mac · Apple Silicon · macOS 14+ · Parakeet TDT 0.6B v3<small>Pasirink v3, nes pradinis v2 skirtas anglų kalbai. Trumpos frazės kalba gali būti atpažinta klaidingai.</small></td><td data-label="LT balas · WER">Nevertinta<small><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">LT modelio testas</a></small></td><td data-label="Kaina ir apdorojimas">Nemokama · be paskyros<small>Įrenginyje · <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" target="_blank" rel="noopener noreferrer">Modelis</a></small></td><td data-label="OpenAI API / savas raktas">Ne · veikia neprisijungus</td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://github.com/StulkovLD/Voicely" target="_blank" rel="noopener noreferrer">Voicely</a></th><td data-label="Lietuviškas diktavimas iPhone">Ne · „Mac“ programa</td><td data-label="Platforma ir vietinis modelis">Mac · Apple Silicon · macOS 14+ · Parakeet TDT 0.6B v3<small>Dukart naudok ⌥ Space įrašymui pradėti ir baigti. Jei laukas nepriima teksto, įklijuok su ⌘V.</small></td><td data-label="LT balas · WER">Nevertinta<small><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">LT modelio testas</a></small></td><td data-label="Kaina ir apdorojimas">Nemokama · MIT<small>Įrenginyje · <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" target="_blank" rel="noopener noreferrer">Modelis</a></small></td><td data-label="OpenAI API / savas raktas">Ne · tik įrenginyje</td></tr>
+<tr><th scope="row" data-label="Programa"><a href="https://github.com/madforstrength/kalam" target="_blank" rel="noopener noreferrer">Kalam</a></th><td data-label="Lietuviškas diktavimas iPhone">Ne · kompiuterio „Chrome“ plėtinys</td><td data-label="Platforma ir vietinis modelis">Chrome 124+ · Whisper Large v3 Turbo<small>Įdiek iš archyvo per „Load unpacked“. Pasirink šį modelį ir laikyk Ctrl + Space tinklalapio teksto lauke.</small></td><td data-label="LT balas · WER">Nevertinta<small><a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">LT modelio testas</a></small></td><td data-label="Kaina ir apdorojimas">Nemokama · MIT · be paskyros<small>Įrenginyje · <a href="https://models.handy.computer/languages/lt/" target="_blank" rel="noopener noreferrer">LT testas</a></small></td><td data-label="OpenAI API / savas raktas">Ne · apdorojama naršyklėje</td></tr></tbody></table>
+<footer class="appearance" aria-label="Spalvų režimas">
+<select aria-label="Tema">
+ <option value="auto">Auto</option>
+ <option value="light">Šviesi</option>
+ <option value="dark">Tamsi</option>
+</select>
+</footer>
+</main>
+<script>
+function setupTheme() {
+ const key = 'alius.theme';
+ const selector = document.querySelector('.appearance select');
+ function apply(value) {
+  selector.value = ['light','dark'].includes(value) ? value : 'auto';
+  document.documentElement.dataset.mode = selector.value;
+ }
+ function restore() {
+  try { apply(localStorage.getItem(key)); } catch { apply('auto'); }
+ }
+ restore();
+ window.addEventListener('storage', restore);
+ window.addEventListener('pageshow', restore);
+ selector.onchange = () => {
+  apply(selector.value);
+  try { localStorage.setItem(key, selector.value); } catch {}
+ };
+}
+setupTheme();
+</script></body>
+</html>

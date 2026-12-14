@@ -3,20 +3,23 @@
 .scorepanel{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}.rangefield{display:flex;align-items:center;gap:10px;flex:1;min-width:215px}.rangefield label{font-size:12px;font-weight:650;min-width:80px}.rangefield input{accent-color:var(--link);flex:1;min-width:65px}.rangefield output{font-variant-numeric:tabular-nums;font-weight:650;min-width:38px;text-align:right}.scorewrap{min-width:80px;text-align:left}.scoreval{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}.scoretrack{height:4px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0}.scorebar{height:100%;background:var(--link)}.scoreparts{font-size:10px;color:var(--muted);white-space:nowrap}.scorehelp{font-size:12px;color:var(--muted);margin:8px 0 12px}.scorehelp summary{cursor:pointer}.scorehelp p{max-width:850px}.filterselect{padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:12px}.baseline td:first-child{z-index:6}.scorepanel button{font-size:12px}@media(max-width:700px){.scorepanel{gap:8px;padding:10px}.rangefield{flex:1 1 100%}.scorehelp{font-size:11px}}
 
 .appearance{display:flex;justify-content:center;margin:32px auto 0;padding:12px 0 max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.appearance div{display:flex;gap:4px}
-.appearance button{min-height:44px;min-width:64px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--bg);font:inherit;cursor:pointer}
-.appearance button[aria-pressed=true]{color:var(--bg);background:var(--ink);font-weight:600}
+.appearance select{width:auto;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--bg);font:inherit;cursor:pointer}
 :root[data-mode=light]{color-scheme:light}
 :root[data-mode=dark]{color-scheme:dark}
-</style></head><body><main><header><div class="top"><a class="brand" href="../">← ALIUS Lab</a><div><a href="https://github.com/aliuslt/lab" id="repoLink">GitHub</a></div></div></header><div class="controls"><input type="search" id="q" placeholder="Ieškoti naršyklės, variklio, AI..." aria-label="Ieškoti"><button id="add" class="primary">+ Naršyklė</button><button id="columns" aria-expanded="false">Stulpeliai</button><button id="export">Eksportuoti JSON</button><button id="import">Importuoti JSON</button><input id="file" type="file" accept="application/json,.json" hidden></div><div class="col-options" id="colPanel"><div class="groups" id="colGroups"></div><button id="showAll">Visi stulpeliai</button> <button id="defaults">Numatytieji</button></div><div class="toolrow"><div class="filters"><label class="toggle"><input id="macOnly" type="checkbox">Mac</label><label class="toggle"><input id="phoneOnly" type="checkbox">iPhone (ir beta)</label><label class="toggle"><input id="verticalOnly" type="checkbox" checked>Vertical tabs</label><label class="toggle"><input id="aiOnly" type="checkbox">AI / agentai</label><label class="toggle"><input id="openaiOnly" type="checkbox">ChatGPT / OpenAI</label><select id="aiRoute" class="filterselect" aria-label="AI prijungimo būdas"><option value="either">Bet kuris OpenAI būdas</option><option value="account">ChatGPT per Codex</option><option value="api">OpenAI API raktas</option></select><label class="toggle"><input id="freeOnly" type="checkbox">Nemokamos</label><label class="toggle"><input id="selectedOnly" type="checkbox">Tik pažymėtos</label></div><button id="clear">Atstatyti filtrus</button></div><div class="scorepanel"><div class="rangefield"><label for="minScore">Min. balas</label><input type="range" id="minScore" min="0" max="100" value="0" step="5"><output id="minScoreOut" for="minScore">0%</output></div><div class="rangefield"><label for="aiWeight">AI svoris</label><input type="range" id="aiWeight" min="0" max="100" value="30" step="5"><output id="aiWeightOut" for="aiWeight">30%</output></div><button id="scoreSort">Rikiuoti pagal balą ↓</button></div><details class="scorehelp"><summary>Kaip skaičiuojamas „Arc + ChatGPT“ balas?</summary><p>Numatyta 70% Arc funkcijoms ir 30% ChatGPT paskyros / OpenAI API integracijai. AI daliai naudojamas geriausias iš dviejų būdų (arba pasirinktas būdas), todėl nereikia turėti abiejų. ✓ = 100%, β = 75%, ◐ ir EXT = 50%, – / ↗ / ? = 0%. Nepatvirtinti duomenys mažina balą, bet nereiškia, kad funkcijos nėra. Arc kriterijai: vertikalūs skirtukai (15), Spaces (13), profiliai (8), pins (10), aplankai (8), Split View (10), Peek (9), Command Bar (10), Little Window (7), Auto archive (6), Link routing (4). Skaičiai yra santykiniai svoriai, ne našumo testas. Etalonas visada rodomas, net neatitikdamas filtrų.</p></details><div class="legend" id="legend"></div><div class="sheet" tabindex="0" role="region" aria-label="Naršyklių palyginimo lentelė"><table id="table" aria-label="Naršyklių palyginimas"><thead></thead><tbody></tbody></table></div><div class="foot"><span id="shown"></span><span>Paspausk stulpelio pavadinimą – rikiavimas. Naršyklės eilutėje „Info / keisti“ – šaltiniai ir duomenų redagavimas.</span></div><section class="hint"><h2>Papildymas ir sinchronizacija</h2><p>Šios lentelės šaltinis – <code>browsers.json</code>. Nauja naršyklė arba pakeitimai čia laikomi laikinu juodraščiu, kol eksportuotą JSON patvirtinsi GitHub. Jokių API raktų puslapis nerenka.</p><button id="copy">Kopijuoti JSON</button> <a id="editLink" href="https://github.com/aliuslt/lab/edit/main/browsers.json">Redaguoti duomenis GitHub</a> <span class="micro" id="message" role="status"></span></section><footer>
+.crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:650;letter-spacing:.02em;line-height:1.4}
+.crumbs a{color:var(--ink);padding:8px 0;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs span{color:var(--muted)}
+.crumbs [aria-current]{overflow-wrap:anywhere}
+</style></head><body><main><header><div class="top"><nav class="crumbs" aria-label="Puslapio kelias"><a href="https://alius.lt/">ALIUS</a><span aria-hidden="true">→</span><a href="../">LAB</a><span aria-hidden="true">→</span><span aria-current="page">Naršyklių laboratorija</span></nav><div><a href="https://github.com/aliuslt/lab" id="repoLink">GitHub</a></div></div></header><div class="controls"><input type="search" id="q" placeholder="Ieškoti naršyklės, variklio, AI..." aria-label="Ieškoti"><button id="add" class="primary">+ Naršyklė</button><button id="columns" aria-expanded="false">Stulpeliai</button><button id="export">Eksportuoti JSON</button><button id="import">Importuoti JSON</button><input id="file" type="file" accept="application/json,.json" hidden></div><div class="col-options" id="colPanel"><div class="groups" id="colGroups"></div><button id="showAll">Visi stulpeliai</button> <button id="defaults">Numatytieji</button></div><div class="toolrow"><div class="filters"><label class="toggle"><input id="macOnly" type="checkbox">Mac</label><label class="toggle"><input id="phoneOnly" type="checkbox">iPhone (ir beta)</label><label class="toggle"><input id="verticalOnly" type="checkbox" checked>Vertical tabs</label><label class="toggle"><input id="aiOnly" type="checkbox">AI / agentai</label><label class="toggle"><input id="openaiOnly" type="checkbox">ChatGPT / OpenAI</label><select id="aiRoute" class="filterselect" aria-label="AI prijungimo būdas"><option value="either">Bet kuris OpenAI būdas</option><option value="account">ChatGPT per Codex</option><option value="api">OpenAI API raktas</option></select><label class="toggle"><input id="freeOnly" type="checkbox">Nemokamos</label><label class="toggle"><input id="selectedOnly" type="checkbox">Tik pažymėtos</label></div><button id="clear">Atstatyti filtrus</button></div><div class="scorepanel"><div class="rangefield"><label for="minScore">Min. balas</label><input type="range" id="minScore" min="0" max="100" value="0" step="5"><output id="minScoreOut" for="minScore">0%</output></div><div class="rangefield"><label for="aiWeight">AI svoris</label><input type="range" id="aiWeight" min="0" max="100" value="30" step="5"><output id="aiWeightOut" for="aiWeight">30%</output></div><button id="scoreSort">Rikiuoti pagal balą ↓</button></div><details class="scorehelp"><summary>Kaip skaičiuojamas „Arc + ChatGPT“ balas?</summary><p>Numatyta 70% Arc funkcijoms ir 30% ChatGPT paskyros / OpenAI API integracijai. AI daliai naudojamas geriausias iš dviejų būdų (arba pasirinktas būdas), todėl nereikia turėti abiejų. ✓ = 100%, β = 75%, ◐ ir EXT = 50%, – / ↗ / ? = 0%. Nepatvirtinti duomenys mažina balą, bet nereiškia, kad funkcijos nėra. Arc kriterijai: vertikalūs skirtukai (15), Spaces (13), profiliai (8), pins (10), aplankai (8), Split View (10), Peek (9), Command Bar (10), Little Window (7), Auto archive (6), Link routing (4). Skaičiai yra santykiniai svoriai, ne našumo testas. Etalonas visada rodomas, net neatitikdamas filtrų.</p></details><div class="legend" id="legend"></div><div class="sheet" tabindex="0" role="region" aria-label="Naršyklių palyginimo lentelė"><table id="table" aria-label="Naršyklių palyginimas"><thead></thead><tbody></tbody></table></div><div class="foot"><span id="shown"></span><span>Paspausk stulpelio pavadinimą – rikiavimas. Naršyklės eilutėje „Info / keisti“ – šaltiniai ir duomenų redagavimas.</span></div><section class="hint"><h2>Papildymas ir sinchronizacija</h2><p>Šios lentelės šaltinis – <code>browsers.json</code>. Nauja naršyklė arba pakeitimai čia laikomi laikinu juodraščiu, kol eksportuotą JSON patvirtinsi GitHub. Jokių API raktų puslapis nerenka.</p><button id="copy">Kopijuoti JSON</button> <a id="editLink" href="https://github.com/aliuslt/lab/edit/main/browsers.json">Redaguoti duomenis GitHub</a> <span class="micro" id="message" role="status"></span></section><footer>
 <h1>Naršyklių laboratorija.</h1><p>Gyva palyginimų bazė. „Yab“ – tavo etalonas. Filtruok, lygink ir papildyk naujomis naršyklėmis.</p><p><strong>AI kriterijai.</strong> „Tiesioginis OpenAI API“ reiškia, kad API raktą galima naudoti naršyklės AI nustatymuose. „ChatGPT per Codex“ apima ir išorinio „Codex“ prijungimą (dalinis palaikymas). AI valdymas reiškia veiksmus puslapyje, pvz., paspaudimus ir teksto įvedimą. „Nanobrowser“ yra <a href="https://nanobrowser.ai/docs/quickstart">„Chrome“ ir „Edge“ plėtinys</a> (125+). Kitų „Chromium“ naršyklių autoriai netestuoja.</p><div class="meta"><span class="pill" id="total"></span><span class="pill" id="updated"></span><span class="pill">Etalonas: <strong id="baselineName">Yab</strong></span><span class="micro" id="dataSource"></span></div>
 </footer>
 <dialog id="dialog"><div class="dialoghead"><h2 id="dialogTitle"></h2><button id="close" aria-label="Uždaryti">×</button></div><div id="dialogBody"></div></dialog><footer class="appearance" aria-label="Spalvų režimas">
-<div role="group" aria-label="Tema">
-<button type="button" data-mode="auto">Auto</button>
-<button type="button" data-mode="light">Šviesi</button>
-<button type="button" data-mode="dark">Tamsi</button>
-</div>
+<select aria-label="Tema">
+ <option value="auto">Auto</option>
+ <option value="light">Šviesi</option>
+ <option value="dark">Tamsi</option>
+</select>
 </footer>
 </main>
 <script type="application/json" id="fallback">
@@ -1017,14 +1020,10 @@
 </script><script>
 function setupTheme() {
  const key = 'alius.theme';
- const root = document.documentElement;
- const buttons = document.querySelectorAll('.appearance button');
+ const selector = document.querySelector('.appearance select');
  function apply(value) {
-  const mode = ['light','dark'].includes(value) ? value : 'auto';
-  root.dataset.mode = mode;
-  for (const button of buttons) {
-   button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-  }
+  selector.value = ['light','dark'].includes(value) ? value : 'auto';
+  document.documentElement.dataset.mode = selector.value;
  }
  function restore() {
   try { apply(localStorage.getItem(key)); } catch { apply('auto'); }
@@ -1032,12 +1031,10 @@ function setupTheme() {
  restore();
  window.addEventListener('storage', restore);
  window.addEventListener('pageshow', restore);
- for (const button of buttons) {
-  button.onclick = () => {
-   apply(button.dataset.mode);
-   try { localStorage.setItem(key, button.dataset.mode); } catch {}
-  };
- }
+ selector.onchange = () => {
+  apply(selector.value);
+  try { localStorage.setItem(key, selector.value); } catch {}
+ };
 }
 setupTheme();
 </script></body></html>
